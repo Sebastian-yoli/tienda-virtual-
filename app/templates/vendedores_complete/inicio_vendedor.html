@@ -1,0 +1,76 @@
+{% extends "layouts/layout_vendedor.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">
+{% endblock %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<div id="notificacionModal" class="notificacion-modal">
+  <span id="mensajeNotificacion"></span>
+</div>
+
+
+<h1>Productos disponibles</h1>
+
+<div class="product-grid">
+    {% for producto in productos %}
+    <div class="product-card">
+        <div class="product-id">#{{ producto['serial'] }}</div>
+        {% if producto.imagen %}
+            <img src="{{ url_for('static', filename='img/' ~ producto.imagen) }}" width="100" class="product-image">
+        {% endif %}
+        
+        <div class="product-info">
+            <h2 class="product-name">{{ producto['nombre'] }}</h2>
+            <p class="product-price">${{ producto['precio'] }}</p>
+            <p class="product-Reference">Ref: {{ producto['referencia'] }}</p>
+            <p class="product-description">{{ producto['descripcion'][:150] }}{% if producto['descripcion']|length > 150 %}...{% endif %}</p>
+            <button class="btn-buy">Comprar</button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Modal -->
+<div id="productModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="modal-body">
+            <div class="modal-left">
+                <img id="modalImage" src="" alt="Imagen del producto">
+            </div>
+            <div class="modal-right">
+                <h2 id="modalName"></h2>
+                <p id="modalPrice"></p>
+                <p id="modalReference"></p>
+
+                <label for="modalObservacion">Observación</label>
+                <textarea id="modalObservacion" rows="3"></textarea>
+
+                <div class="modal-inputs">
+                    <div>
+                        <label for="modalCantidad">Cantidad</label>
+                        <input type="number" id="modalCantidad" min="1" value="1">
+                    </div>
+                    <div>
+                        <label for="modalDescuento">Descuento</label>
+                        <input type="number" id="modalDescuento" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <button id="modalBuyBtn" class="btn-confirmar">
+                    Mandar al Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="{{url_for('static',filename='js/inicio.js')}}"></script>
+   
+
+{% endblock %}

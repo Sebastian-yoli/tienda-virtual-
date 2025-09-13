@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Productos</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 15mm;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 0;
+            margin: 0;
+            background: white;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin: 0;
+        }
+        
+        .catalog-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+        
+        .product-card {
+            width: 100%;
+            min-height: 1000px;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 0;
+            box-sizing: border-box;
+            page-break-after: always;
+            page-break-inside: avoid;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .product-image {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            text-align: center;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .no-image {
+            color: #95a5a6;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 40px;
+            border: 2px dashed #bdc3c7;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .product-info {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .product-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            line-height: 1.2;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .product-description {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .product-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            
+        }
+        
+        .detail-item {
+            font-size: 14px;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .detail-value {
+            color: #555;
+            font-size: 13px;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .product-status {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .disponible {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .agotado {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .pendiente {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .product-price {
+            font-size: 28px;
+            font-weight: 800;
+            color: #e74c3c;
+            text-align: right;
+        }
+        
+        .price-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Estilos para la primera página */
+        .first-page .header {
+            margin-bottom: 50px;
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #34495e;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-card {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Catálogo de Productos</h1>
+        <p>Reporte generado automáticamente</p>
+    </div>
+    
+    <div class="catalog-grid">
+        {% for p in productos %}
+        <div class="product-card">
+            <div class="category-badge">{{ p.categoria }}</div>
+            
+            <div class="product-image">
+                {% if p.ruta_imagen %}
+                    <img src="{{ p.ruta_imagen }}" alt="{{ p.nombre }}">
+                {% else %}
+                    <div class="no-image">Sin imagen disponible</div>
+                {% endif %}
+            </div>
+            
+            <div class="product-info">
+                <div class="product-name">{{ p.nombre }}</div>
+                <div class="product-description">{{ p.descripcion }}</div>
+                
+                <div class="product-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Referencia</span>
+                        <span class="detail-value">{{ p.referencia }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Serial</span>
+                        <span class="detail-value">{{ p.serial }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Categoría</span>
+                        <span class="detail-value">{{ p.categoria }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Subcategoría</span>
+                        <span class="detail-value">{{ p.sub_categoria or '-' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Fecha de Registro</span>
+                        <span class="detail-value">{{ p.fecha_registro }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Estado del Producto</span>
+                        <span class="detail-value">
+                            <span class="product-status {{ 'disponible' if p.estado_producto == 'Disponible' else ('agotado' if p.estado_producto == 'Agotado' else 'pendiente') }}">
+                                {{ p.estado_producto }}
+                            </span>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="product-footer">
+                    <div></div>
+                    <div class="product-price">
+                        <div class="price-label">Precio</div>
+                        ${{ p.precio }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+{% extends 'layouts/layout_vendedor.html' %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito.css') }}">
+{% endblock %}
+
+
+
+{% block content %}
+  <h2>Mi carrito</h2>
+
+  {% if carrito %}
+  <div class="carrito-container">
+
+    <!-- Lista de productos -->
+    <div class="productos-carrito">
+      <div class="lista-productos-scroll">
+        {% for item in carrito %}
+        <div class="producto-card">
+          <div class="producto-img">
+            {% if item.imagen %}
+              <img src="{{ url_for('static', filename='img/' ~ item.imagen) }}" alt="Producto">
+            {% else %}
+              <img src="{{ url_for('static', filename='img/default.png') }}" alt="Sin imagen">
+            {% endif %}
+          </div>
+          <div class="producto-info">
+            <div class="producto-top">
+              <h4>{{ item.nombre }}</h4>
+
+            </div>
+            <p class="precio">Precio: ${{ item.precio }} COP</p>
+            {% if item.descuento %}
+              <p class="descuento">Descuento: ${{ item.descuento }}</p>
+            {% endif %}
+            <p class="cantidad">Cantidad: {{ item.cantidad }}</p>
+
+            <form method="POST" action="{{ url_for('carrito_bp.eliminar_item', id=item._id) }}">
+              <button type="submit" class="btn-eliminar">Eliminar</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Total -->
+      <div class="total-pagar">
+        Total a pagar: <strong>${{ total }}</strong>
+      </div>
+    </div>
+
+    <!-- Formulario del comprador -->
+    <form id="compraForm" class="formulario-comprador" method="POST" action="{{ url_for('carrito_bp.confirmar_compra') }}">
+      <h3>Datos del comprador</h3>
+
+      <label for="nombre_comprador">Nombre:</label>
+      <input type="text" name="nombre_comprador" id="nombre_comprador" required>
+
+      <label for="apellido_comprador">Apellido:</label>
+      <input type="text" name="apellido_comprador" id="apellido_comprador" required>
+
+      <label for="telefono_comprador">Teléfono:</label>
+      <input type="text" name="telefono_comprador" id="telefono_comprador" required>
+
+      <label for="direccion_comprador">Dirección:</label>
+      <input type="text" name="direccion_comprador" id="direccion_comprador" required>
+
+      <label for="punto_guia">Punto de referencia:</label>
+      <input type="text" name="punto_guia" id="punto_guia">
+
+      <button type="button" id="showConfirmModal">Confirmar Compra</button>
+    </form>
+  </div>
+
+  <!-- Modal de confirmación -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h4>Confirmar Compra</h4>
+      <p>¿Estás seguro de que deseas continuar con la compra?</p>
+      <button id="confirmButton" class="btn-confirm">Sí, Confirmar</button>
+      <button id="cancelButton" class="btn-cancel">Cancelar</button>
+    </div>
+  </div>
+
+  {% else %}
+    <p>Tu carrito está vacío.</p>
+  {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/carrito.js') }}"></script>
+{% endblock %}

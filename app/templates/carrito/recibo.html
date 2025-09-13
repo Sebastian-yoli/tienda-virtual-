@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nota de Remisión</title>
+    <style>
+        body { font-family: 'Courier New', monospace; font-size: 14px; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        td, th { border: 1px solid black; padding: 4px; text-align: left; }
+        .no-borders td { border: none; }
+        .descargar-btn {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .descargar-btn button {
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align: center;">NOTA DE REMISIÓN</h2>
+
+<table class="no-borders">
+    <tr>
+        <td><strong>Sr. (es):</strong> {{ compra.nombre_comprador }} {{ compra.apellido_comprador }}</td>
+        <td><strong>Día:</strong> {{ compra.fecha.day }}</td>
+        <td><strong>Mes:</strong> {{ compra.fecha.month }}</td>
+        <td><strong>Año:</strong> {{ compra.fecha.year }}</td>
+    </tr>
+    <tr>
+        <td><strong>Dirección:</strong> {{ compra.direccion_comprador }}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Vendedor:</strong> {{ nombre_vendedor }} {{ apellido_vendedor }}</td>
+    </tr>
+</table>
+
+<table>
+    <thead>
+        <tr>
+            <th>CANTIDAD</th>
+            <th>ARTÍCULO</th>
+            <th>DESCUENTO</th>
+            <th>PRECIO</th>
+            <th>IMPORTE</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in compra.productos %}
+            {% set cantidad = item.get('cantidad', 1) %}
+            {% set precio = item.precio %}
+            {% set descuento = item.get('descuento', 0) %}
+            {% set importe = (precio * cantidad) - descuento %}
+            <tr>
+                <td>{{ cantidad }}</td>
+                <td>{{ item.nombre }}</td>
+                <td>${{ "%.2f"|format(descuento) }}</td>
+                <td>${{ "%.2f"|format(precio) }}</td>
+                <td>${{ "%.2f"|format(importe) }}</td>
+            </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="4"><strong>TOTAL</strong></td>
+            <td><strong>${{ "%.2f"|format(total) }}</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="descargar-btn">
+    <button onclick="descargarYRedirigir()">Descargar en PDF</button>
+</div>
+
+<div class="regresar-btn">
+    <a href="{{ url_for('carrito_bp.recibo_pdf', compra_id=compra['_id']) }}">Regresar</a>
+</div>
+
+<script>
+    function descargarYRedirigir() {
+        const link = document.createElement('a');
+        link.href = "{{ url_for('carrito_bp.recibo_pdf', compra_id=compra['_id']) }}";
+        link.download = 'recibo.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(function () {
+            window.location.href = "{{ url_for('carrito_bp.ver_carrito') }}";
+        }, 50000);
+    }
+</script>
+
+</body>
+</html>

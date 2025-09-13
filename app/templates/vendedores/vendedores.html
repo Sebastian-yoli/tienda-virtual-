@@ -1,0 +1,250 @@
+{% extends 'layouts/layout.html' %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/vendedores.css') }}">
+{% endblock %}
+
+{% block content %}
+
+  
+  <!-- Mensajes flash -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show flash-message" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <h1>Lista de Vendedores</h1>
+   
+  <form method="get" action="{{ url_for('vendedores_bp.lista_vendedores') }}" class="filtro-vendedores-form">
+  <div class="form-item">
+    <label for="tipo_vendedor">Filtrar por tipo:</label>
+    <select name="tipo_vendedor" id="tipo_vendedor">
+      <option value="">Todos</option>
+      <option value="tecnologia">Tecnología</option>
+      <option value="bisuteria">Bisutería</option>
+      <option value="relogeria">Relogería</option>
+      <option value="ventiladores">Ventiladores</option>
+    </select>
+  </div>
+
+  <div class="form-item">
+    <label for="busqueda">Buscar:</label>
+    <input type="text" name="busqueda" id="busqueda" placeholder="Nombre o Documento">
+  </div>
+
+  <div class="form-item">
+    <button type="submit">Buscar</button>
+  </div>
+</form>
+
+
+
+  <!-- Botón que abre el modal -->
+  <button id="openAgregarVendedorModal" class="agregar_vendedor">Agregar vendedor</button>
+<div class="table-responsive">
+  <table >
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Estado</th> 
+        <th>Teléfono</th>
+        <th>Número de documento</th>
+        <th>Tipo de vendedor</th>
+        <th>Fecha de registro</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for vendedor in vendedores %}
+      <tr>
+        <td>{{ vendedor.nombre }}</td>
+        <td>{{ vendedor.apellido }}</td>
+        <td>{{vendedor.estado}}</td>
+        <td>{{ vendedor.telefono }}</td>
+        <td>{{ vendedor.numero_documento }}</td>
+        <td>{{ vendedor.tipo_vendedor }}</td>
+        <td>{{ vendedor.fecha_registro or "N/A" }}</td>
+        <td>
+          <!-- Botón Editar con los datos del vendedor -->
+         <button class="btn-editar"
+              data-vendedor-id="{{ vendedor['_id'] }}"
+              data-nombre="{{ vendedor.nombre }}"
+              data-apellido="{{ vendedor.apellido }}"
+              data-telefono="{{ vendedor.telefono }}"
+              data-numero-documento="{{ vendedor.numero_documento }}"
+              data-contraseña="{{ vendedor.contraseña }}"
+              data-tipo-vendedor="{{ vendedor.tipo_vendedor }}"
+              onclick="setVendedorData(this)">
+            Editar
+          </button>
+
+
+          
+          <!-- Botón Eliminar con el ID del vendedor -->
+          <button class="btn-eliminar"
+                  data-vendedor-id="{{ vendedor['_id'] }}"
+                  onclick="setVendedorId(this)">
+            Eliminar
+          </button>
+
+           <form action="{{ url_for('vendedores_bp.cambiar_estado', vendedor_id=vendedor['_id']) }}" method="POST" style="display:inline;">
+              {% if vendedor.estado == 'activo' %}
+                <button type="submit" class="estado-btn inactivo">
+                  <i class="fas fa-user-slash"></i> Desactivar
+                </button>
+              {% else %}
+                <button type="submit" class="estado-btn activo">
+                  <i class="fas fa-user-check"></i> Activar
+                </button>
+              {% endif %}
+            </form>
+
+
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+  <!-- Modal para agregar vendedor -->
+<!-- Modal personalizado -->
+<div id="agregarVendedorModal" class="custom-modal oculto">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Agregar Vendedor</h2>
+        <form action="{{ url_for('vendedores_bp.agregar_vendedor') }}" method="post">
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" name="apellido" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" pattern="[0-9]{8,15}" required placeholder="Solo números">
+            </div>
+
+            <div class="form-group">
+                <label for="contraseña">Contraseña</label>
+                <input type="password" id="contraseña" name="contraseña" required>
+            </div>
+
+
+            
+
+            <div class="form-group">
+                <label for="numero_documento">Número de Documento</label>
+                <input type="text" id="numero_documento" name="numero_documento" required>
+            </div>
+
+            <div class="form-group">
+              <label >Tipo de Vendedor</label>
+              <select name="tipo_vendedor" id="tipo_vendedor" required>
+                <option value="" disabled selected>Seleccione el tipo de vendedor</option>
+                <option value="tecnologia">Vendedor Tecnologia</option>
+                <option value="bisuteria">Vendedor Bisuteria</option>
+                <option value="relogeria">Vendedor Relogeria</option>
+                <option value="ventiladores">Vendedor Ventiladores</option>
+              </select>
+            </div>
+            
+
+            <button type="submit" class="btn-confirmar">Agregar</button>
+        </form>
+    </div>
+</div>
+
+
+            
+<!-- Modal de edición -->
+<div class="modal" id="editarModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">Editar Vendedor</h5>
+      <button class="close" onclick="cerrarModal('editarModal')">&times;</button>
+    </div>
+    <form id="editarForm" method="POST">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="editarNombre">Nombre</label>
+          <input type="text" id="editarNombre" name="nombre" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editarApellido">Apellido</label>
+          <input type="text" id="editarApellido" name="apellido" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editarTelefono">Teléfono</label>
+          <input type="tel" id="editarTelefono" name="telefono" pattern="[0-9]{8,15}" required placeholder="Solo números">
+        </div>
+
+        <div class="form-group">
+          <label for="editarNumeroDocumento">Número de Documento</label>
+          <input type="text" id="editarNumeroDocumento" name="numero_documento" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editarContraseña">Contraseña</label>
+          <input type="password" id="editarContraseña" name="contraseña" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editarTipoVendedor">Tipo de Vendedor</label>
+          <select name="tipo_vendedor" id="editarTipoVendedor" required>
+            <option value="" disabled selected>Seleccione el tipo de vendedor</option>
+            <option value="tecnologia">Vendedor Tecnología</option>
+            <option value="bisuteria">Vendedor Bisutería</option>
+            <option value="relogeria">Vendedor Relojería</option>
+            <option value="ventiladores">Vendedor Ventiladores</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="cerrarModal('editarModal')">Cerrar</button>
+        <button type="submit" class="btn btn-primary">Actualizar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+<!-- Modal de confirmación de eliminación -->
+<div class="modal" id="eliminarModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">Confirmar Eliminación</h5>
+      <button class="close" onclick="cerrarModal('eliminarModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      ¿Estás seguro de que quieres eliminar este vendedor?
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="cerrarModal('eliminarModal')">Cancelar</button>
+      <form action="#" method="POST" id="eliminarForm">
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{{ url_for('static', filename='js/vendedores.js') }}"></script>
+{% endblock %}

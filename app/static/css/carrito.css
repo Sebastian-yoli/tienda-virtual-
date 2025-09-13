@@ -1,0 +1,318 @@
+/* Contenedor general del carrito */
+.carrito-container {
+  display: flex;
+  justify-content: space-between;
+  background-color: #f8f9fa;
+  padding: 30px;
+  border-radius: 10px;
+  gap: 20px;
+}
+
+/* Lista de productos */
+.productos-carrito {
+   flex: 2;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  height: 500px; /* Ajusta a lo que necesites */
+}
+
+.lista-productos-scroll {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-right: 5px; /* para que no se esconda el scroll */
+}
+
+.productos-carrito {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.producto-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.producto-item p {
+  margin: 0;
+}
+
+/* Botón eliminar */
+.producto-item form button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Formulario del comprador */
+.formulario-comprador {
+  flex: 1;
+  background-color: #e9fbe9;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.formulario-comprador h3 {
+  margin-bottom: 15px;
+}
+
+.formulario-comprador label {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+}
+
+.formulario-comprador input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 3px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* Botón confirmar compra */
+.formulario-comprador button {
+  margin-top: 15px;
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+
+.total-pagar {
+  margin-top: auto;
+  font-weight: bold;
+  font-size: 1.1em;
+  padding-top: 15px;
+  border-top: 1px solid #ccc;
+  background-color: white;
+}
+
+
+/*------Modal------*/
+
+/* Estilo general del modal */
+.modal {
+  display: none; /* Oculto por defecto */
+  position: fixed; /* Fijo en la pantalla */
+  z-index: 1000; /* Para que esté por encima de otros elementos */
+  left: 0;
+  top: 0;
+  width: 100%; /* Toma todo el ancho de la pantalla */
+  height: 100%; /* Toma toda la altura de la pantalla */
+  background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semi-transparente */
+  overflow: auto; /* Si el contenido es más grande que la ventana, se hace scroll */
+  padding-top: 100px; /* Distancia desde la parte superior */
+}
+
+/* Contenido del modal */
+.modal-content {
+  background-color: #fff;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 500px; /* Tamaño máximo */
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h4 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.modal-content p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.modal-content button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn-confirm {
+  background-color: #4CAF50; /* Verde para confirmar */
+  color: white;
+}
+
+.btn-cancel {
+  background-color: #f44336; /* Rojo para cancelar */
+  color: white;
+  margin-left: 10px;
+}
+
+/* Hover effects para botones */
+.btn-confirm:hover {
+  background-color: #45a049;
+}
+
+.btn-cancel:hover {
+  background-color: #e53935;
+}
+
+/* Estilos para cuando el modal está visible */
+.modal:target {
+  display: block;
+}
+
+
+@media (max-width: 768px) {
+  .producto-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 50px;
+  }
+
+  .producto-img img {
+    width: 100%;
+    height: auto;
+    margin: 0 0 10px 0;
+  }
+
+  .producto-img {
+    width: 100%;
+  }
+
+  .producto-info {
+    width: 100%;
+  }
+
+  .producto-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .producto-top h4 {
+    font-size: 16px;
+  }
+
+  .codigo {
+    font-size: 11px;
+  }
+
+  .btn-eliminar {
+    width: 100%;
+    text-align: center;
+  }
+
+  .formulario-comprador {
+    padding: 10px;
+  }
+
+  .formulario-comprador input,
+  .formulario-comprador label {
+    width: 100%;
+    display: block;
+  }
+
+  .formulario-comprador button {
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  .total-pagar {
+    font-size: 18px;
+    text-align: right;
+    margin-top: 20px;
+  }
+}
+
+
+
+
+
+
+
+.producto-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border: 3px solid #010a0622; 
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+  gap: 15px;
+  position: relative;
+}
+
+/* Imagen del producto */
+.producto-img img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Información del producto */
+.producto-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Título y código arriba a la derecha */
+.producto-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.producto-top h4 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.codigo {
+  font-size: 12px;
+  color: #999;
+  font-weight: bold;
+}
+
+/* Descripción del producto */
+.descripcion {
+  font-size: 14px;
+  color: #444;
+  margin: 4px 0;
+}
+
+/* Precio */
+.precio {
+  font-size: 16px;
+  color: #000;
+  font-weight: bold;
+  margin: 4px 0;
+}
+
+/* Botón eliminar (reutiliza tu clase existente) */
+.btn-eliminar {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  margin-top: 8px;
+  cursor: pointer;
+}

@@ -1,0 +1,558 @@
+:root {
+    --primary-color: #bfda00;
+    --primary-dark: #728102;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --danger-dark: #c0392b;
+    --light-bg: #f8f9fa;
+    --border-color: #e9ecef;
+    --text-dark: #2c3e50;
+    --text-muted: #6c757d;
+    --shadow-light: 0 4px 12px rgba(0,0,0,0.05);
+    --shadow-medium: 0 6px 20px rgba(0,0,0,0.1);
+    --shadow-heavy: 0 20px 40px rgba(0,0,0,0.1);
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+ 
+
+    h1 {
+    color: var(--primary-color);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-heavy);
+    position: relative;
+    overflow: hidden;
+}
+
+h1::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+}
+
+        
+
+    /* ===== BOTÓN AGREGAR PRODUCTO ===== */
+.agregar_producto {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(74, 108, 179, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.agregar_producto::before {
+    content: '+';
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.agregar_producto:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 108, 179, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.agregar_producto::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.agregar_producto:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ===== BOTON AGREGAR MASIVAMENTE ===== */
+
+.btn-cargar-excel {
+  background-color: #007bff;
+  color: white;
+  padding: 0.5em 1em;
+  border: none;
+  margin-left: 1em;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-cargar-excel:hover {
+  background-color: #0056b3;
+}
+
+/* ===== BOTÓN EXPORTAR PDF===== */
+.btn-exportar-pdf {
+   background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(74, 108, 179, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-exportar-pdf:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 108, 179, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-exportar-pdf::after{
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+
+.btn-exportar-pdf:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+
+/* ===== CONTENEDOR DE TABLA ===== */
+.table-responsive {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-heavy);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+/* ===== ESTILOS DE TABLA ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+
+
+        .table-header {
+            background: #4a6cb3;
+            color: white;
+            padding: 15px 20px;
+        }
+        
+        .table-header h2 {
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background-color: #f1f4f9;
+            color: #3a5187;
+            text-align: left;
+            padding: 12px 20px;
+            font-weight: 600;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: middle;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .precio {
+            font-weight: 600;
+            color: #495057;
+        }
+        
+/* Descripción */
+.descripcion {
+    color: var(--text-muted);
+    max-width: 250px;
+    word-wrap: break-word;
+    white-space: normal;
+    font-size: 13px;
+    line-height: 1.4;
+}
+        
+.acciones {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.acciones form {
+    display: inline-block;
+    margin: 0;
+}
+
+        
+        /* Botón Editar */
+.btn-editar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(74, 108, 179, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-editar::before {
+    content: '✏️';
+    font-size: 12px;
+}
+
+.btn-editar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 108, 179, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+/* Botón Eliminar */
+.btn-eliminar {
+    background: linear-gradient(135deg, var(--danger-color) 0%, var(--danger-dark) 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-eliminar::before {
+    content: '🗑️';
+    font-size: 12px;
+}
+
+.btn-eliminar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+
+.btn-estado {
+    border: none;
+    padding: 5px 10px;
+    color: white;
+    cursor: pointer;
+    margin-top: 5px;
+    border-radius: 4px;
+}
+.btn-estado::before {
+    font-size: 12px;
+}
+
+.btn-estado:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 108, 179, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+        
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+    .descripcion {
+        max-width: 200px;
+    }
+    
+    th, td {
+        padding: 15px 12px;
+    }
+}
+
+@media (max-width: 992px) {
+    h1 {
+        font-size: 28px;
+        padding: 25px 20px;
+    }
+    
+    .descripcion {
+        max-width: 150px;
+        font-size: 12px;
+    }
+    
+    .imagen img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    th, td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 24px;
+        padding: 20px 15px;
+        margin-bottom: 20px;
+    }
+    
+    .agregar_producto {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    table {
+        min-width: 800px;
+    }
+    
+    th, td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+    
+    .descripcion {
+        max-width: 120px;
+    }
+    
+    .acciones {
+        flex-direction: column;
+        gap: 4px;
+        min-width: 80px;
+    }
+    
+    .btn-editar, .btn-eliminar, .btn-estado {
+        width: 100%;
+        justify-content: center;
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+    
+    .imagen img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .table-responsive {
+        border-radius: 8px;
+        margin: 0 -5px;
+    }
+    
+    th, td {
+        padding: 8px 4px;
+    }
+    
+    .precio, .categoria, .sub_categoria, .serial, .referencia {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+}
+
+/* ===== MEJORAS ADICIONALES ===== */
+
+/* Efecto de carga */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Scroll personalizado para webkit */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* Efecto de enfoque mejorado */
+.btn-editar:focus,
+.btn-eliminar:focus,
+.agregar_producto:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 108, 179, 0.3);
+}
+
+/* Transición suave para cambios de tema */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+
+/*-----ESTILO DE MODALES------*/
+
+.modal {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Fondo semi-transparente */
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenido del modal */
+.modal-content {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Botón de cerrar (la X) */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+
+/* Ocultar completamente */
+.oculto {
+  display: none !important;
+}
+
+/* Inputs y selects dentro del modal */
+.modal-content input,
+.modal-content select,
+.modal-content button {
+  width: 100%;
+  padding: 0.5rem;
+  margin: 0.4rem 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+/* Botones dentro del modal */
+.modal-content button {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.modal-content button:hover {
+  background-color: #0056b3;
+}

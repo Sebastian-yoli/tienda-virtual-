@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}IRP Accesorios{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+    {% block head %}{% endblock %}
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="{{url_for('main.inicio_bodega')}}">IRP Accesorios</a>
+            </div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="{{url_for('bodegueros_bp.historial_bodeguero')}}" class="nav-item {% if request.path == '/ventas' %}active{% endif %}">
+                    <i class="fas fa-chart-line"></i> Historial de bodegas
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                
+                <div class="nav-icons">
+                    
+                    <div class="dropdown">
+                        <button class="dropdown-toggle" title="Usuario">
+                             <i class="fas fa-user"></i>
+                        </button>
+                        
+                    <div class="dropdown-menu">
+                        <p>{{session['nombre']}}</p>
+                         <a onclick="abrirModalContrasena()">Cambiar contraseña</a>
+                         <a href="{{url_for('auth.logout')}}">Cerrar sesion</a>
+                        </div>
+                    </div>
+
+                    
+                </div>
+            </div>
+            
+            
+            <div class="hamburger" onclick="toggleMenu()">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                <i class="{% if message.tags == 'success' %}fas fa-check-circle{% elif message.tags == 'error' %}fas fa-exclamation-circle{% else %}fas fa-info-circle{% endif %}"></i>
+                {{ message }}
+                <button class="close-message" onclick="this.parentElement.style.display='none'">&times;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="content">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 IRP Accesorios. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+
+    <script src={{url_for('static', filename='js/layout.js')}}></script>
+    
+     {% block extra_js %}{% endblock %}
+
+
+
+
+     <!-- Modal cambiar contraseña -->
+    <div id="modalContrasena" class="modal">
+    <div class="modal-contenido">
+        <span class="cerrar" onclick="cerrarModalContrasena()">&times;</span>
+        <h2>Cambiar contraseña</h2>
+        <form method="POST" action="{{ url_for('auth.cambiar_contraseña') }}">
+        <label for="nueva_contraseña">Nueva contraseña:</label>
+        <input type="password" id="nueva_contraseña" name="nueva_contraseña" required>
+
+        <label for="confirmar_contraseña">Confirmar contraseña:</label>
+        <input type="password" id="confirmar_contraseña" name="confirmar_contraseña" required>
+
+        <button type="submit">Guardar</button>
+        </form>
+    </div>
+    </div>
+
+
+</body>
+</html>

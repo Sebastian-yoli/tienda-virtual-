@@ -1,0 +1,253 @@
+{% extends 'layouts/layout.html' %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Bodegueros.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1 class="mb-4">Lista de Bodegueros</h1>
+
+  <!-- Mensajes flash -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show flash-message" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="get" action="{{ url_for('bodegueros_bp.lista_bodeguero') }}" class="filtro-bodegueros-form">
+    <div class="form-item">
+      <label for="tipo_bodeguero">Filtrar por tipo:</label>
+      <select name="tipo_bodeguero" id="tipo_bodeguero">
+        <option value="">Todos</option>
+        <option value="tecnologia">Tecnología</option>
+        <option value="bisuteria">Bisutería</option>
+        <option value="relogeria">Relogería</option>
+        <option value="ventiladores">Ventiladores</option>
+      </select>
+    </div>
+
+    <div class="form-item">
+      <label for="busqueda">Buscar:</label>
+      <input type="text" name="busqueda" id="busqueda" placeholder="Nombre o Documento">
+    </div>
+
+    <div class="form-item">
+      <button type="submit">Buscar</button>
+    </div>
+  </form>
+  <!-- Botón que abre el modal -->
+  <button id="openAgregarbodegueroModal" class="agregar_bodeguero">Agregar bodeguero</button>
+<div class="table-responsive">
+  <table >
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Contraseña</th>
+        <th>Teléfono</th>
+        <th>Número de documento</th>
+        <th>Tipo de bodeguero</th>
+        <th>Estado</th>
+        <th>Fecha de registro</th>
+        <th>Acciones Principales</th>
+        <th>Acciones Secundarias</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for bodeguero in bodegueros %}
+      <tr>
+        <td>{{ bodeguero.nombre }}</td>
+        <td>{{ bodeguero.apellido }}</td>
+        <td>{{ bodeguero.contraseña }}</td>
+        <td>{{ bodeguero.telefono }}</td>
+        <td>{{ bodeguero.numero_documento }}</td>
+        <td>{{ bodeguero.tipo_bodeguero}}</td>
+        <td>{{ bodeguero.estado}}</td>
+        <td>{{ bodeguero.fecha_registro or "N/A" }}</td>
+        <td>
+          <!-- Botón Editar con los datos del bodeguero -->
+          <button class="btn-editar"
+              data-bodeguero-id="{{ bodeguero['_id'] }}"
+              data-nombre="{{ bodeguero.nombre }}"
+              data-apellido="{{ bodeguero.apellido }}"
+              data-telefono="{{ bodeguero.telefono }}"
+              data-numero-documento="{{ bodeguero.numero_documento }}"
+              data-contraseña="{{ bodeguero.contraseña }}"
+              onclick="setbodegueroData(this)">
+            Editar
+          </button>
+
+
+          
+          <!-- Botón Eliminar con el ID del bodeguero -->
+          <button class="btn-eliminar"
+                  data-bodeguero-id="{{ bodeguero['_id'] }}"
+                  onclick="setbodegueroId(this)">
+            Eliminar
+          </button>
+
+        </td>
+        <td>
+          <form action="{{ url_for('bodegueros_bp.cambiar_estado', bodeguero_id=bodeguero['_id']) }}" method="POST" style="display:inline;">
+            {% if bodeguero.estado == 'activo' %}
+              <button type="submit" class="estado-btn inactivo">
+                <i class="fas fa-user-slash"></i> Desactivar
+              </button>
+            {% else %}
+              <button type="submit" class="estado-btn activo">
+                <i class="fas fa-user-check"></i> Activar
+              </button>
+            {% endif %}
+          </form>
+
+          <a href="{{ url_for('bodegueros_bp.historial_bodeguero') }}?id={{ bodeguero['numero_documento'] }}" class="btn-historial">
+              Ver historial
+          </a>
+
+
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+  <!-- Modal para agregar bodeguero -->
+<!-- Modal personalizado -->
+<div id="agregarbodegueroModal" class="custom-modal oculto">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Agregar Bodegueros</h2>
+        <form action="{{ url_for('bodegueros_bp.agregar_bodeguero') }}" method="post">
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" name="apellido" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" pattern="[0-9]{8,15}" required placeholder="Solo números">
+            </div>
+
+            <div class="form-group">
+                <label for="contraseña">Contraseña</label>
+                <input type="text" id="contraseña" name="contraseña" required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="numero_documento">Número de Documento</label>
+                <input type="text" id="numero_documento" name="numero_documento" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de Bodeguero</label>
+              <select name="tipo_bodeguero" id="tipo_bodeguero" required>
+                <option value="" disabled selected>Seleccione el tipo de bodeguero</option>
+                <option value="tecnologia">Bodeguero Tecnologia</option>
+                <option value="bisuteria">Bodeguero Bisuteria</option>
+                <option value="relogeria">Bodeguero Relogeria</option>
+                <option value="ventiladores">Bodeguero Ventiladores</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-confirmar">Agregar</button>
+        </form>
+    </div>
+</div>
+
+
+
+
+<!-- Modal de edición -->
+<!-- Modal de edición -->
+<div class="modal" id="editarModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">Editar Bodeguero</h5>
+      <button class="close" onclick="cerrarModal('editarModal')">&times;</button>
+    </div>
+    <form id="editarForm" method="POST">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="editarNombre">Nombre</label>
+          <input type="text" id="editarNombre" name="nombre" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editarApellido">Apellido</label>
+          <input type="text" id="editarApellido" name="apellido" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editarTelefono">Teléfono</label>
+          <input type="tel" id="editarTelefono" name="telefono" pattern="[0-9]{8,15}" required placeholder="Solo números">
+        </div>
+
+        <div class="form-group">
+          <label for="editarContraseña">Contraseña</label>
+          <input type="text" id="editarContraseña" name="contraseña" required>
+        </div>
+
+
+        <div class="form-group">
+          <label for="editarNumeroDocumento">Número de Documento</label>
+          <input type="text" id="editarNumeroDocumento" name="numero_documento" required>
+        </div>
+
+         <div class="form-group">
+          <label for="tipo_bodeguero">Tipo de Bodeguero: </label>
+              <select name="tipo_bodeguero" id="tipo_bodeguero" required>
+                <option value="" disabled selected>Seleccione el tipo de bodeguero</option>
+                <option value="tecnologia">Bodeguero Tecnologia</option>
+                <option value="bisuteria">Bodeguero Bisuteria</option>
+                <option value="relogeria">Bodeguero Relogeria</option>
+                <option value="ventiladores">Bodeguero Ventiladores</option>
+              </select>
+          </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="cerrarModal('editarModal')">Cerrar</button>
+        <button type="submit" class="btn btn-primary">Actualizar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- Modal de confirmación de eliminación -->
+<div class="modal" id="eliminarModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">Confirmar Eliminación</h5>
+      <button class="close" onclick="cerrarModal('eliminarModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      ¿Estás seguro de que quieres eliminar este bodeguero?
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="cerrarModal('eliminarModal')">Cancelar</button>
+      <form action="#" method="POST" id="eliminarForm">
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{{ url_for('static', filename='js/bodegueros.js') }}"></script>
+{% endblock %}

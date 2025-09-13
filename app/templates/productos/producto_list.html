@@ -1,0 +1,158 @@
+{% extends 'layouts/layout.html' %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/productos.css') }}">
+{% endblock %}
+
+
+{% block content %}
+<h1>Lista de Productos</h1>
+
+<a href="#" class="agregar_producto" onclick="abrirModal('agregarModal')">Agregar nuevo producto</a>
+
+<!-- Botón para carga masiva -->
+<form action="{{ url_for('productos_bp.carga_masiva') }}" method="POST" enctype="multipart/form-data" style="margin-top: 1em;">
+  <label for="archivo_zip" style="font-weight: bold;">Cargar productos desde ZIP:</label>
+  <input type="file" name="archivo_zip" id="archivo_zip" accept=".zip" required>
+  <button type="submit" class="btn-cargar-zip">Subir ZIP</button>
+</form>
+
+<a href="{{ url_for('productos_bp.generar_pdf') }}" target="_blank" class="btn-exportar-pdf">
+  📄 Exportar a PDF
+</a>
+
+
+
+  <div class="table-responsive">
+    <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Referencia</th>
+                    <th>Estado</th>
+                    <th>Precio</th>
+                    <th>Categoria</th>
+                    <th>Sub-categoria</th>
+                    <th>Imagen</th>
+                    <th>Serial</th>
+                    <th>Fecha de registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto['nombre'] }}</td>
+                    <td class="descripcion">{{ producto['descripcion'] }}</td>
+                    <td class="referencia">{{ producto['referencia'] }}</td>
+                    <td class="estado_producto">{{ producto['estado_producto'] }}</td>
+                    <td class="precio">${{ producto['precio'] }}</td>
+                    <td class="categoria">{{ producto['categoria'] }}</td>
+                    <td class="sub_categoria">{{ producto['sub_categoria'] }}</td>
+                    <td class="imagen">
+                    {% if producto.imagen %}
+                        <img src="{{ url_for('static', filename='img/' ~ producto.imagen) }}" width="100">
+                    {% endif %}
+                    </td>
+                    <td class="serial">{{ producto['serial'] }}</td>
+                    <td class="fecha_registro">{{ producto['fecha_registro'] }}</td>
+                    <td class="acciones">
+                        <button class="btn-editar" 
+                                onclick="setProductoData(this)" 
+                                data-producto-id="{{ producto['_id'] }}"
+                                data-nombre="{{ producto['nombre'] }}"
+                                data-descripcion="{{ producto['descripcion'] }}"
+                                data-referencia="{{ producto['referencia'] }}"
+                                data-precio="{{ producto['precio'] }}"
+                                data-categoria="{{ producto['categoria'] }}"
+                                data-subcategoria="{{ producto['sub_categoria'] }}"
+                                data-estado="{{ producto['estado_producto'] }}">
+                            Editar
+                        </button>
+                        <button class="btn-eliminar" 
+                                onclick="setProductoId(this)" 
+                                data-producto-id="{{ producto['_id'] }}">
+                            Eliminar
+                        </button>
+                        <form action="{{ url_for('productos_bp.cambiar_estado', id=producto['_id']) }}" method="POST" style="display:inline;">
+                            {% if producto.estado_producto == 'disponible' %}
+                                <button type="submit" class="btn-estado" style="background-color: orange;">Marcar como Agotado</button>
+                            {% else %}
+                                <button type="submit" class="btn-estado" style="background-color: green;">Marcar como Disponible</button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+    </table>
+</div>
+
+
+<!-- Modal de agregar -->
+<div id="agregarModal" class="modal oculto">
+  <div class="modal-content">
+    <span class="close" onclick="cerrarModal('agregarModal')">&times;</span>
+    <h3>Nuevo Producto</h3>
+    <form id="agregarForm" action="{{ url_for('productos_bp.nuevo_producto') }}" method="POST" enctype="multipart/form-data">
+      <input type="text" name="nombre" placeholder="Nombre" required>
+      <input type="text" name="descripcion" placeholder="Descripción">
+      <input type="text" name="referencia" placeholder="Referencia">
+      <input type="number" name="precio" step="0.01" placeholder="Precio">
+      <select name="categoria">
+        <option value="tecnologia">Tecnología</option>
+        <option value="bisuteria">Bisuteria</option>
+        <option value="relogeria">Relojería</option>
+        <option value="ventiladores">Ventiladores</option>
+      <input type="text" name="sub_categoria" placeholder="Subcategoría (opcional)">
+      <input type="file" name="imagen" accept="image/*">
+      <button type="submit">Guardar</button>
+    </form>
+  </div>
+</div>
+
+
+
+<!-- Modal de edición -->
+<div id="editarModal" class="modal oculto">
+  <div class="modal-content">
+    <span class="close" onclick="cerrarModal('editarModal')">&times;</span>
+    <h3>Editar Producto</h3>
+    <form id="editarForm" method="POST" enctype="multipart/form-data">
+      <input type="text" id="editarNombre" name="nombre" required>
+      <input type="text" id="editarDescripcion" name="descripcion">
+      <input type="text" id="editarReferencia" name="referencia">
+      <input type="number" id="editarPrecio" name="precio" step="0.01">
+      <select type="text" id="editarCategoria" name="categoria">
+        <option value="tecnologia">Tecnología</option>
+        <option value="bisuteria">Bisuteria</option>
+        <option value="relogeria">Relojería</option>
+        <option value="ventiladores">Ventiladores</option>
+      <input type="text" id="editarSubCategoria" name="sub_categoria">
+      
+      <button type="submit">Guardar</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- Modal de confirmación para eliminar -->
+<div id="eliminarModal" class="modal oculto">
+  <div class="modal-content">
+    <span class="close" onclick="cerrarModal('eliminarModal')">&times;</span>
+    <h3>¿Estás seguro de que deseas eliminar este producto?</h3>
+    <form id="eliminarForm" method="POST">
+      <button type="submit">Sí, eliminar</button>
+      <button type="button" onclick="cerrarModal('eliminarModal')">Cancelar</button>
+    </form>
+  </div>
+</div>
+
+    
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/productos.js') }}"></script>
+{% endblock %}
+
+{% endblock %}

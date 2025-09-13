@@ -1,0 +1,562 @@
+/*==== static/css/bodegueros.css ====*/
+
+/*=======================*/
+/*==== VARIABLES ROOT ====*/
+/*=======================*/
+:root {
+    --primary-color: #bfda00;
+    --primary-dark: #728102;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --danger-dark: #c0392b;
+    --light-bg: #f8f9fa;
+    --border-color: #e9ecef;
+    --text-dark: #2c3e50;
+    --text-muted: #6c757d;
+    --shadow-light: 0 4px 12px rgba(0,0,0,0.05);
+    --shadow-medium: 0 6px 20px rgba(0,0,0,0.1);
+    --shadow-heavy: 0 20px 40px rgba(0,0,0,0.1);
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --transition: all 0.3s ease;
+}
+
+/*==================*/
+/*==== RESETEO ====*/
+/*==================*/
+* {
+    box-sizing: border-box;
+}
+
+/*==============================*/
+/*==== ENCABEZADO PRINCIPAL ====*/
+/*==============================*/
+h1 {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-heavy);
+    position: relative;
+    overflow: hidden;
+}
+
+h1::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+}
+
+/*=====================*/
+/*==== TABLA CUSTOM ====*/
+/*=====================*/
+
+.table-responsive {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-heavy);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+/* ===== FILAS ===== */
+tbody tr {
+    transition: var(--transition);
+    border-bottom: 1px solid #f1f3f5;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+tbody tr:hover {
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+    transform: scale(1.005);
+    box-shadow: var(--shadow-light);
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fbfcfd;
+}
+
+tbody tr:nth-child(even):hover {
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+}
+
+/* ===== CELDAS ===== */
+td {
+    padding: 18px 15px;
+    vertical-align: middle;
+    font-size: 14px;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+/*=========================*/
+/*==== BOTONES GENÉRICOS ====*/
+/*=========================*/
+/* Botón Editar */
+.btn-editar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(74, 108, 179, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-editar::before {
+    content: '✏️';
+    font-size: 12px;
+}
+
+.btn-editar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 108, 179, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+/* Botón Eliminar */
+.btn-eliminar {
+    background: linear-gradient(135deg, var(--danger-color) 0%, var(--danger-dark) 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-eliminar::before {
+    content: '🗑️';
+    font-size: 12px;
+}
+
+.btn-eliminar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+
+.agregar_bodeguero{
+   background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(74, 108, 179, 0.3);
+    position: relative;
+    overflow: hidden;
+
+}
+
+.agregar_bodeguero::before {
+    content: '+';
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.agregar_bodeguero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 108, 179, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.agregar_bodeguero::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.agregar_bodeguero:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+
+.estado-btn {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.3s ease;
+}
+
+.estado-btn.inactivo {
+  background-color: #dc3545;
+  color: white;
+}
+
+.estado-btn.activo {
+  background-color: #28a745;
+  color: white;
+}
+
+
+.btn-historial {
+  background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn-historial:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  color: white;
+  text-decoration: none;
+}
+
+
+/* Responsive: centrar el botón si está solo */
+@media (max-width: 768px) {
+  .btn-historial {
+    font-size: 1rem;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+
+
+/*================================*/
+/*==== MODAL PERSONALIZADO (1) ====*/
+/*================================*/
+.custom-modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.custom-modal.oculto {
+    display: none;
+}
+
+.custom-modal .modal-content {
+    background: white;
+    border-radius: 10px;
+    width: 600px;
+    max-width: 100%;
+    padding: 25px 30px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.custom-modal .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.custom-modal .close:hover {
+    color: #e74c3c;
+}
+
+.custom-modal h2 {
+    margin: 0 0 10px 0;
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.custom-modal form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.custom-modal .form-group {
+    flex: 1 1 45%;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-modal label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+.custom-modal input {
+    padding: 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.custom-modal select {
+    padding: 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.custom-modal input:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+.custom-modal button.btn-confirmar {
+    flex-basis: 100%;
+    background-color: #4CAF50;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 12px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.custom-modal button.btn-confirmar:hover {
+    background-color: #45a049;
+}
+
+/*==== Responsive ====*/
+@media (max-width: 600px) {
+    .custom-modal .modal-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .custom-modal .form-group {
+        flex-basis: 100%;
+    }
+}
+
+/*==================================*/
+/*==== MODAL GENÉRICO (2) SIMPLE ====*/
+/*==================================*/
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/*==========================*/
+/*==== CAMPOS DE FORMULARIO ====*/
+/*==========================*/
+.form-group {
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/*==============================*/
+/*==== MENSAJES FLASH ====*/
+/*==============================*/
+.flash-message {
+    transition: opacity 1s ease-in-out;
+    opacity: 1;
+}
+
+.flash-message.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.flash-message.fade {
+    opacity: 0 !important;
+    transition: opacity 1s ease-in-out;
+}
+
+/*==============================*/
+/*==== Filtro de bodegueros ====*/
+/*==============================*/
+
+.filtro-bodegueros-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  background: #f9f9f9;
+  padding: 10px;
+  border-left: 5px solid #c4f000;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.filtro-bodegueros-form .form-item {
+  flex: 1 1 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.filtro-bodegueros-form label {
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.filtro-bodegueros-form select,
+.filtro-bodegueros-form input[type="text"] {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.filtro-bodegueros-form button {
+  background-color: #c4f000;
+  color: white;
+  border: none;
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.filtro-bodegueros-form button:hover {
+  background-color: #a2e600;
+}
+
+/* Responsive: stackea vertical en móvil */
+@media (max-width: 768px) {
+  .filtro-bodegueros-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtro-bodegueros-form .form-item {
+    width: 100%;
+  }
+
+  .filtro-bodegueros-form button {
+    width: 100%;
+  }
+}
+

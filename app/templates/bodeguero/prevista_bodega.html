@@ -1,0 +1,66 @@
+{% extends "layouts/layout.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/historial_bodega.css') }}">
+{% endblock %}
+
+{% block title %}Historial de Pedidos{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1><i class="fas fa-history"></i> Historial de Pedidos</h1>
+        <p>Gestión completa de pedidos preparados</p>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="stat-number" id="total-pedidos">{{ historial|length }}</div>
+            <div class="stat-label">Total Pedidos</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-number" id="total-clientes">
+                {{ historial|map(attribute='nombre_comprador')|unique|list|length }}
+            </div>
+            <div class="stat-label">Clientes Únicos</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-box"></i></div>
+            <div class="stat-number" id="total-productos">
+                {{ historial|sum(attribute='productos', start=[])|sum(attribute='cantidad') }}
+            </div>
+            <div class="stat-label">Productos Vendidos</div>
+        </div>
+    </div>
+
+
+    <!-- Pedidos Grid -->
+    <div class="pedidos-grid" id="pedidos-container">
+        {% if historial %}
+            {% for item in historial %}
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <strong>Cliente:</strong> {{ item['nombre_comprador'] }}<br>
+                    <strong>Fecha:</strong> {{ item['fecha'] }}
+                </div>
+                <div class="pedido-productos">
+                    <strong>Productos:</strong>
+                    <ul>
+                        {% for producto in item['productos'] %}
+                        <li>{{ producto['nombre'] }} – {{ producto['cantidad'] }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No hay pedidos preparados todavía.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

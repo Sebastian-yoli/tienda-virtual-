@@ -1,0 +1,46 @@
+{% extends "layouts/layout_bodega.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pedidos_bodega.css') }}">
+{% endblock %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<h2 class="titulo-principal">Pedidos Pendientes</h2>
+
+{% if pedidos %}
+  <div class="contenedor-pedidos">
+    {% for pedido in pedidos %}
+      <a href="{{ url_for('bodegueros_bp.detalle_pedido', pedido_id=pedido['_id']) }}" class="tarjeta-pedido">
+
+        <div class="info-pedido">
+          <h3>Cliente: {{ pedido['nombre_comprador'] }}</h3>
+          <p><strong>Vendedor:</strong> {{ pedido['nombre_vendedor'] }}</p>
+          <p><strong>Fecha:</strong> {{ pedido['fecha'] }}</p>
+          <p><strong>Estado:</strong> {{ pedido['estado'] }}</p>
+          <hr>
+          <p><strong>Productos:</strong></p>
+          <ul>
+            {% for producto in pedido['productos'] %}
+              <li>{{ producto['nombre'] }} – {{ producto['cantidad'] }} unidad{{ 'es' if producto['cantidad'] > 1 }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="no-pedidos">No hay pedidos pendientes para tu tipo de bodega.</p>
+{% endif %}
+
+
+
+
+
+
+<script src="{{url_for('static',filename='js/inicio.js')}}"></script>
+    
+
+{% endblock %}
